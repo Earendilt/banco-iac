@@ -1,0 +1,14 @@
+# Node
+app/node_modules/
+app/*.db
+app/*.db-journal
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
+
+# JMeter
+jmeter/*.jtl
+jmeter/*.log

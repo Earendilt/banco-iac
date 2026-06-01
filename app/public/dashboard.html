@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BancoApp - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="10" width="18" height="10" rx="2" stroke="white" stroke-width="2" fill="none"/>
+          <path d="M12 2L3 10H21L12 2Z" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/>
+          <circle cx="12" cy="15" r="2" fill="white"/>
+          <path d="M7 15V13M17 15V13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        BancoApp
+      </div>
+      <div class="navbar-user">
+        <span id="usernameDisplay">Usuario</span>
+        <button class="btn btn-danger" id="logoutBtn">Cerrar Sesión</button>
+      </div>
+    </nav>
+    
+    <main class="dashboard-content">
+      <!-- Balance Card -->
+      <div class="balance-card">
+        <div class="balance-label">Saldo Disponible</div>
+        <div class="balance-amount" id="balanceAmount">$0,00</div>
+        <div class="account-number" id="accountNumber">Cuenta #--</div>
+      </div>
+      
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-btn" onclick="showSection('transfer')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 8l4-4m0 0l-4-4m4 4H7m6 12l-4 4m0 0l4 4m-4-4h14"/>
+          </svg>
+          <span>Transferir</span>
+        </button>
+        <button class="action-btn" onclick="showSection('payment')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M2 10h20"/>
+          </svg>
+          <span>Pagar</span>
+        </button>
+        <button class="action-btn" onclick="showSection('history')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          <span>Historial</span>
+        </button>
+        <button class="action-btn" onclick="showSection('profile')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Perfil</span>
+        </button>
+      </div>
+      
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Left Column - Forms -->
+        <div class="left-column">
+          <!-- Transfer Section -->
+          <div id="transferSection" class="section card active">
+            <div class="card-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 8l4-4m0 0l-4-4m4 4H7m6 12l-4 4m0 0l4 4m-4-4h14"/>
+              </svg>
+              <h3>Transferir Dinero</h3>
+            </div>
+            <form id="transferForm">
+              <div class="form-row">
+                <label>Cuenta destino (ID)</label>
+                <input type="number" id="toAccountId" placeholder="Ej: 2" required min="1">
+              </div>
+              <div class="form-row">
+                <label>Monto</label>
+                <input type="number" id="transferAmount" placeholder="$0,00" required min="0.01" step="0.01">
+              </div>
+              <button type="submit" class="btn btn-primary" id="transferBtn">
+                <span>Realizar Transferencia</span>
+              </button>
+            </form>
+          </div>
+          
+          <!-- Payment Section -->
+          <div id="paymentSection" class="section card">
+            <div class="card-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M2 10h20"/>
+              </svg>
+              <h3>Pagar Servicio</h3>
+            </div>
+            <form id="paymentForm">
+              <div class="form-row">
+                <label>Tipo de servicio</label>
+                <select id="serviceType" required>
+                  <option value="">Selecciona un servicio...</option>
+                  <option value="Electricidad">Electricidad</option>
+                  <option value="Agua">Agua</option>
+                  <option value="Gas">Gas</option>
+                  <option value="Internet">Internet</option>
+                  <option value="Teléfono">Teléfono</option>
+                  <option value="Televisión">Televisión</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Monto a pagar</label>
+                <input type="number" id="paymentAmount" placeholder="$0,00" required min="0.01" step="0.01">
+              </div>
+              <button type="submit" class="btn btn-primary" id="paymentBtn">
+                <span>Realizar Pago</span>
+              </button>
+            </form>
+          </div>
+          
+          <!-- Profile Section -->
+          <div id="profileSection" class="section card">
+            <div class="card-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <h3>Mi Perfil</h3>
+            </div>
+            <div style="padding: 1rem 0;">
+              <p style="margin-bottom: 1rem;"><strong>Usuario:</strong> <span id="profileUsername">--</span></p>
+              <p style="margin-bottom: 1rem;"><strong>ID de Cuenta:</strong> <span id="profileAccountId">--</span></p>
+              <p style="margin-bottom: 1.5rem;"><strong>Saldo Actual:</strong> <span id="profileBalance" style="font-weight: 600; color: var(--accent);">$0,00</span></p>
+              <button class="btn btn-danger" id="logoutBtn2" style="width: 100%;">Cerrar Sesión</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Column - Transaction History -->
+        <div class="right-column">
+          <div id="historySection" class="section card active">
+            <div class="card-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+              <h3>Historial de Transacciones</h3>
+            </div>
+            
+            <div id="transactionsContainer">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+            </div>
+            
+            <div class="pagination" id="paginationContainer" style="display: none;">
+              <button class="pagination-btn" id="prevPage">Anterior</button>
+              <span class="pagination-info" id="pageInfo">Página 1 de 1</span>
+              <button class="pagination-btn" id="nextPage">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <div class="toast-container" id="toastContainer"></div>
+  
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
